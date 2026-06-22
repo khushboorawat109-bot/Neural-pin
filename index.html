@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Neural-Pin AI Board | Pro Edition</title>
+    <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;500;700&display=swap" rel="stylesheet">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body class="dark-mode">
+
+    <div class="grid-bg"></div>
+    <div id="glow"></div>
+    
+    <nav>
+        <div class="nav-item active" title="Neural Board" onclick="window.location.reload()">B</div>
+        <div class="nav-item" title="Diagnostics" onclick="toggleAnalytics()">D</div>
+        <div class="nav-toggle-wrapper" title="Theme Toggle" id="mode-toggle">
+    <div class="toggle-track">
+        <div class="toggle-bullet"></div>
+    </div>
+</div>
+    </nav>
+
+    <header id="main-header">
+        <div style="font-size: 0.6rem; letter-spacing: 5px; margin-bottom: 10px; opacity: 0.6;">SYSTEM_VER_2.0.4</div>
+        <h1>NEURAL<span style="font-weight:200; opacity:0.3">PIN</span></h1>
+        
+        <div class="input-group">
+            <input type="text" id="todo-input" placeholder="Inject thought stream..." autocomplete="off">
+            <button id="add-btn" style="background:var(--accent); border:none; color:white; border-radius:10px; padding:0 20px; cursor:pointer; font-weight:bold;">PIN</button>
+        </div>
+
+        <div class="global-palette" id="global-palette" style="display:flex; justify-content:center; gap:10px; margin-top:20px;"></div>
+    </header>
+
+    <div id="todo-board"></div>
+
+    <div id="analytics-panel">
+        <span class="section-title">Cognitive Diagnostics</span>
+        <div class="data-grid">
+            <div class="data-card">
+                <div class="data-value" id="count-total">0</div>
+                <div class="data-label">Active Nodes</div>
+            </div>
+            <div class="data-card">
+                <div class="data-value" id="count-density">0%</div>
+                <div class="data-label">Memory Load</div>
+            </div>
+        </div>
+
+        <span class="section-title">Activity Spline</span>
+        <div class="chart-container">
+            <canvas id="splineChart"></canvas>
+        </div>
+
+        <span class="section-title">Neuro-Frequency Distribution</span>
+        <div id="color-distribution-list"></div>
+
+        <button onclick="toggleAnalytics()" style="width:100%; background:transparent; border:1px solid var(--border); color:var(--text); padding:15px; border-radius:10px; margin-top:20px; cursor:pointer;">CLOSE_DIAGNOSTICS</button>
+    </div>
+
+<script src="script.js"></script>
+</body>
+</html>
